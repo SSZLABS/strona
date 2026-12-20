@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSZ Labs – Webseiten & KI-Automatisierung</title>
+<meta name="claude:search" content="Website of SSZ Labs, a small agency offering websites, AI automation, AI receptionists, chatbots and custom apps for small businesses. Dark one-page site with language switcher, service cards, time-savings examples, packages with prices, FAQ and a contact chooser.">
+<meta name="description" content="SSZ Labs baut Webseiten und KI-Automatisierungen für Schweizer KMU.">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0E13}
+a{color:#8FD3FF}a:hover{color:#C2E8FF}
+button{font-family:inherit;cursor:pointer}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(0);opacity:0}70%{transform:scale(1.3)}100%{transform:scale(1);opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes shine{from{background-position:200% 0}to{background-position:-200% 0}}
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}
+.flow{animation:rise .9s .3s both, float 6s 1.2s ease-in-out infinite}
+.flow>div:nth-child(2){animation:rise .6s .6s both}.flow>div:nth-child(3){animation:rise .6s 1s both}.flow>div:nth-child(4){animation:rise .6s 1.4s both}.flow>div:nth-child(5){animation:rise .6s 1.8s both}
+.flow>div:nth-child(2) .ok{animation:pop .4s 1s both}.flow>div:nth-child(3) .ok{animation:pop .4s 1.4s both}.flow>div:nth-child(4) .ok{animation:pop .4s 1.8s both}.flow>div:nth-child(5) .ok{animation:pop .4s 2.2s both}
+.accent{background:linear-gradient(90deg,#8FD3FF,#FFB36B,#8FD3FF);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.card{transition:transform .25s,border-color .25s}.card:hover{transform:translateY(-6px);border-color:#8FD3FF}
+.btn{transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,179,107,.35)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<style>html{scroll-behavior:smooth}.static .rise,.static .flow,.static .flow *{animation:none!important;opacity:1!important;transform:none!important}</style>
+</head>
+<body>
+<template id="tpl">
+<div style="font-family: Inter, sans-serif; color: #EDF1F5; background: #0B0E13; min-height: 100vh">
+<div style="max-width: 1180px; margin: 0 auto; padding: 0 24px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0">
+<div style="display: flex; align-items: center; gap: 10px">
+<div style="width: 36px; height: 36px; border-radius: 10px; background: #8FD3FF; color: #0B0E13; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center">SSZ</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px">SSZ Labs</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<sc-for list="{{langs}}" as="l" hint-placeholder-count="3">
+<button onClick="{{l.pick}}" aria-label="{{l.name}}" style="{{l.style}}">{{l.code}}</button>
+</sc-for>
+<a class="btn" href="#kontakt" onClick="{{openContact}}" style="text-decoration: none; background: #FFB36B; color: #1A1206; font-weight: 600; font-size: 14px; padding: 14px 18px; border-radius: 10px">{{t.cta}}</a>
+</div>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding: 64px 0 96px">
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 24px">
+<div class="rise" style="align-self: flex-start; display: flex; align-items: center; gap: 8px; border: 1px solid #263140; border-radius: 999px; padding: 8px 14px; font-size: 14px; color: #B9C3CF">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #5BE49B; animation: pulse 2s infinite"></span>{{t.badge}}</div>
+<h1 class="rise d1" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(38px, 5.6vw, 66px); line-height: 1.03; letter-spacing: -1.8px">{{t.h1a}} <span class="accent">{{t.h1b}}</span></h1>
+<p class="rise d2" style="margin: 0; font-size: 20px; line-height: 1.55; color: #B9C3CF">{{t.lead}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn" href="#kontakt" onClick="{{openContact}}" style="text-decoration: none; background: #FFB36B; color: #1A1206; font-weight: 600; padding: 16px 26px; border-radius: 12px; font-size: 17px">{{t.cta}}</a>
+<a href="#referenzen" style="text-decoration: none; border: 1px solid #2E3A4A; color: #EDF1F5; font-weight: 500; padding: 16px 26px; border-radius: 12px; font-size: 17px">{{t.cta2}}</a>
+</div>
+<div style="font-size: 14px; color: #8C97A4">{{t.trust}}</div>
+</div>
+
+<div class="flow" style="flex: 1 1 400px; background: #121821; border: 1px solid #222C39; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #8C97A4"><span style="font-weight: 600; color: #EDF1F5">{{t.flowTitle}}</span><span style="color: #5BE49B">● live</span></div>
+<sc-for list="{{t.flow}}" as="f" hint-placeholder-count="4">
+<div style="display: flex; gap: 14px; align-items: center; background: #19212C; border-radius: 14px; padding: 14px 16px">
+<div style="width: 34px; height: 34px; flex: none; border-radius: 10px; background: #1F3A4F; color: #8FD3FF; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">{{f.n}}</div>
+<div style="flex: 1; min-width: 0"><div style="font-weight: 600; font-size: 15px">{{f.title}}</div><div style="font-size: 13px; color: #8C97A4">{{f.text}}</div></div>
+<div class="ok" style="font-size: 13px; color: #5BE49B; font-weight: 600">✓</div>
+</div>
+</sc-for>
+<div style="margin-top: 4px; border-top: 1px dashed #2E3A4A; padding-top: 14px; display: flex; justify-content: space-between; font-size: 14px"><span style="color: #B9C3CF">{{t.flowFoot}}</span><span style="font-weight: 700; color: #FFB36B">{{t.flowTime}}</span></div>
+</div>
+</section>
+
+<section style="padding: 0 0 96px">
+<h2 style="margin: 0 0 28px; font-family: 'Space Grotesk', sans-serif; font-size: 38px; letter-spacing: -0.8px">{{t.painTitle}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<sc-for list="{{t.pains}}" as="p" hint-placeholder-count="4">
+<div class="card" style="border: 1px solid #222C39; border-radius: 16px; padding: 22px; font-size: 17px; line-height: 1.5; color: #D5DCE4">„{{p}}“</div>
+</sc-for>
+</div>
+<p style="margin: 24px 0 0; font-size: 19px; color: #8FD3FF; font-weight: 600">{{t.painAnswer}}</p>
+</section>
+
+<section style="padding: 0 0 96px">
+<h2 style="margin: 0 0 28px; font-family: 'Space Grotesk', sans-serif; font-size: 38px; letter-spacing: -0.8px">{{t.servTitle}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+<sc-for list="{{t.services}}" as="s" hint-placeholder-count="3">
+<div class="card" style="background: #121821; border: 1px solid #222C39; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #8FD3FF">{{s.n}}</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">{{s.title}}</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #B9C3CF">{{s.text}}</p>
+<div style="margin-top: auto; background: #19212C; border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.5; color: #D5DCE4"><span style="color: #FFB36B; font-weight: 600">{{t.ex}}</span> {{s.ex}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 0 0 96px">
+<h2 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 38px; letter-spacing: -0.8px">{{t.saveTitle}}</h2>
+<p style="margin: 0 0 28px; font-size: 17px; color: #B9C3CF">{{t.saveSub}}</p>
+<div style="background: #121821; border: 1px solid #222C39; border-radius: 24px; padding: 12px 28px">
+<sc-for list="{{t.saves}}" as="v" hint-placeholder-count="5">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid #222C39">
+<div style="flex: 1 1 320px"><div style="font-weight: 600; font-size: 18px">{{v.task}}</div><div style="font-size: 15px; line-height: 1.5; color: #B9C3CF">{{v.how}}</div></div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #5BE49B; white-space: nowrap">{{v.min}}</div>
+</div>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; align-items: center; padding: 22px 0 16px">
+<div style="font-weight: 700; font-size: 20px">{{t.saveTotalLabel}}</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 700; color: #FFB36B">{{t.saveTotal}}</div>
+</div>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: #8C97A4">{{t.saveNote}}</p>
+</section>
+
+<section id="beispiele" style="padding: 0 0 96px">
+<h2 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 38px; letter-spacing: -0.8px">{{t.caseTitle}}</h2>
+<p style="margin: 0 0 28px; font-size: 17px; color: #B9C3CF">{{t.caseSub}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<sc-for list="{{t.cases}}" as="c" hint-placeholder-count="4">
+<div class="card" style="border-top: 3px solid #FFB36B; background: #121821; border-radius: 4px 4px 16px 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 700; font-size: 18px">{{c.who}}</div>
+<div style="font-size: 15px; line-height: 1.5; color: #B9C3CF">{{c.text}}</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 0 0 96px; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 38px; letter-spacing: -0.8px">{{t.howTitle}}</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #B9C3CF">{{t.whereText}}</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; padding-top: 6px">
+<sc-for list="{{t.places}}" as="pl" hint-placeholder-count="3">
+<div style="border: 1px solid #2E3A4A; border-radius: 999px; padding: 10px 16px; font-weight: 600; font-size: 14px">{{pl}}</div>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{t.steps}}" as="s" hint-placeholder-count="4">
+<div style="display: flex; gap: 16px; align-items: flex-start; border-bottom: 1px solid #222C39; padding-bottom: 14px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #8FD3FF; min-width: 40px">{{s.n}}</div>
+<div><div style="font-weight: 600; font-size: 18px">{{s.title}}</div><div style="font-size: 15px; line-height: 1.5; color: #B9C3CF">{{s.text}}</div></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="ueber-mich" style="padding: 0 0 96px">
+<h2 style="margin: 0 0 28px; font-family: 'Space Grotesk', sans-serif; font-size: 38px; letter-spacing: -0.8px">{{t.aboutTitle}}</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; background: #121821; border: 1px solid #222C39; border-radius: 24px; padding: 28px">
+<img src="sebastian.jpg" alt="Sebastian Zapotoczny" width="800" height="1000" style="display: block; width: 240px; height: 300px; object-fit: cover; border-radius: 16px">
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 22px; font-weight: 600">Sebastian Zapotoczny</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #B9C3CF">{{t.aboutText1}}</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #B9C3CF">{{t.aboutText2}}</p>
+</div>
+</div>
+</section>
+
+<section id="pakete" style="padding: 0 0 96px">
+<h2 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 38px; letter-spacing: -0.8px">{{t.pkgTitle}}</h2>
+<p style="margin: 0 0 28px; font-size: 17px; color: #B9C3CF">{{t.pkgSub}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px">
+<sc-for list="{{pkgs}}" as="k" hint-placeholder-count="3">
+<div class="card" style="{{k.box}}">
+<div style="display: flex; justify-content: space-between; align-items: center"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">{{k.name}}</h3><sc-if value="{{k.tag}}" hint-placeholder-val="{{ false }}"><span style="background: #FFB36B; color: #1A1206; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px">{{k.tag}}</span></sc-if></div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; color: #8FD3FF">{{k.price}}</div>
+<sc-for list="{{k.items}}" as="i" hint-placeholder-count="4"><div style="display: flex; gap: 10px; font-size: 15px; color: #D5DCE4"><span style="color: #5BE49B">✓</span>{{i}}</div></sc-for>
+<a class="btn" href="#kontakt" onClick="{{openContact}}" style="margin-top: auto; text-align: center; text-decoration: none; border: 1px solid #2E3A4A; color: #EDF1F5; font-weight: 600; padding: 14px; border-radius: 12px">{{t.cta}}</a>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 0 0 96px">
+<h2 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 38px; letter-spacing: -0.8px">{{t.careTitle}}</h2>
+<p style="margin: 0 0 28px; font-size: 17px; color: #B9C3CF">{{t.careSub}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+<sc-for list="{{t.care}}" as="k" hint-placeholder-count="2">
+<div class="card" style="background: #121821; border: 1px solid #222C39; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">{{k.name}}</h3><div style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #8FD3FF">{{k.price}}</div></div>
+<sc-for list="{{k.items}}" as="i" hint-placeholder-count="4"><div style="display: flex; gap: 10px; font-size: 15px; color: #D5DCE4"><span style="color: #5BE49B">✓</span>{{i}}</div></sc-for>
+</div>
+</sc-for>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; color: #8C97A4">{{t.careNote}}</p>
+</section>
+
+<section style="padding: 0 0 96px">
+<h2 style="margin: 0 0 28px; font-family: 'Space Grotesk', sans-serif; font-size: 38px; letter-spacing: -0.8px" id="referenzen">{{t.refTitle}}</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; background: #121821; border: 1px solid #222C39; border-radius: 24px; padding: 28px">
+<div style="flex: 1 1 340px"><img src="referencja-studio.png" alt="LukArt Foto – {{t.refWho}}" width="1280" height="800" style="display: block; width: 100%; height: auto; border-radius: 16px"></div>
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px; justify-content: center">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #FFB36B">{{t.refWho}}</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #B9C3CF">{{t.refText}}</p>
+<blockquote style="margin: 6px 0 0; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 20px; line-height: 1.5; color: #EDF1F5">„{{t.refQuote}}”</p>
+<div style="font-size: 15px; font-weight: 600; color: #8FD3FF">{{t.refName}}</div>
+</blockquote>
+</div>
+</div>
+</section>
+
+<section style="padding: 0 0 96px; max-width: 820px">
+<h2 style="margin: 0 0 20px; font-family: 'Space Grotesk', sans-serif; font-size: 38px; letter-spacing: -0.8px">FAQ</h2>
+<sc-for list="{{faq}}" as="q" hint-placeholder-count="4">
+<div style="border-bottom: 1px solid #222C39">
+<button onClick="{{q.toggle}}" style="width: 100%; min-height: 56px; background: transparent; border: 0; color: #EDF1F5; font-size: 18px; font-weight: 600; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0">{{q.q}}<span style="color: #8FD3FF; font-size: 22px">{{q.sign}}</span></button>
+<sc-if value="{{q.open}}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 18px; font-size: 16px; line-height: 1.6; color: #B9C3CF">{{q.a}}</p></sc-if>
+</div>
+</sc-for>
+</section>
+
+<section id="kontakt" style="margin-bottom: 56px; background: #FFB36B; color: #1A1206; border-radius: 28px; padding: clamp(32px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 4vw, 46px); line-height: 1.08; letter-spacing: -1px">{{t.contactTitle}}</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55">{{t.contactText}}</p>
+</div>
+<div style="flex: 0 1 340px; background: #0B0E13; color: #EDF1F5; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 16px">
+<a href="mailto:sszlabs@gmail.com" style="font-weight: 600; color: #EDF1F5; text-decoration: none; padding: 12px 0">sszlabs@gmail.com</a>
+<a href="tel:+41775387664" style="font-weight: 600; color: #EDF1F5; text-decoration: none; padding: 12px 0">CH +41 77 538 76 64</a>
+<a href="tel:+48728189972" style="font-weight: 600; color: #EDF1F5; text-decoration: none; padding: 12px 0">PL +48 728 189 972</a>
+<a href="#kontakt" onClick="{{openContact}}" style="margin-top: 8px; text-align: center; text-decoration: none; background: #8FD3FF; color: #0B0E13; font-weight: 700; padding: 15px; border-radius: 12px">{{t.cta}}</a>
+</div>
+</section>
+
+<footer style="padding: 0 0 40px; font-size: 14px; color: #8C97A4; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+<div>© 2026 SSZ Labs. {{t.rights}}<br>{{t.updated}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button onClick="{{showImp}}" style="min-height: 44px; padding: 0 14px; background: transparent; border: 1px solid #2E3A4A; border-radius: 10px; color: #B9C3CF; font-size: 14px">{{t.impTitle}}</button>
+<button onClick="{{showPriv}}" style="min-height: 44px; padding: 0 14px; background: transparent; border: 1px solid #2E3A4A; border-radius: 10px; color: #B9C3CF; font-size: 14px">{{t.privTitle}}</button>
+</div>
+</div>
+<sc-if value="{{impOpen}}" hint-placeholder-val="{{ false }}"><div style="background: #121821; border: 1px solid #222C39; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; color: #EDF1F5">{{t.impTitle}}</h3><p style="margin: 0; white-space: pre-line; line-height: 1.6; color: #B9C3CF">{{t.impText}}</p></div></sc-if>
+<sc-if value="{{privOpen}}" hint-placeholder-val="{{ false }}"><div style="background: #121821; border: 1px solid #222C39; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; color: #EDF1F5">{{t.privTitle}}</h3><p style="margin: 0; white-space: pre-line; line-height: 1.6; color: #B9C3CF">{{t.privText}}</p></div></sc-if>
+</footer>
+<sc-if value="{{contactOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-labelledby="ctitle" style="position: fixed; inset: 0; z-index: 50; background: rgba(5,7,10,.78); display: flex; align-items: center; justify-content: center; padding: 20px">
+<div style="width: 100%; max-width: 420px; background: #121821; border: 1px solid #2E3A4A; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h3 id="ctitle" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">{{t.cta}}</h3><button onClick="{{closeContact}}" aria-label="{{t.close}}" style="width: 44px; height: 44px; border-radius: 10px; background: transparent; border: 1px solid #2E3A4A; color: #EDF1F5; font-size: 22px">×</button></div>
+<p style="margin: 0 0 6px; font-size: 15px; line-height: 1.5; color: #B9C3CF">{{t.pickWay}}</p>
+<a href="tel:+41775387664" style="text-decoration: none; background: #FFB36B; color: #1A1206; font-weight: 700; padding: 15px 18px; border-radius: 12px">{{t.callCH}} · <span style="white-space: nowrap">+41 77 538 76 64</span></a>
+<a href="tel:+48728189972" style="text-decoration: none; border: 1px solid #2E3A4A; color: #EDF1F5; font-weight: 600; padding: 15px 18px; border-radius: 12px">{{t.callPL}} · <span style="white-space: nowrap">+48 728 189 972</span></a>
+<a href="https://wa.me/41775387664" target="_blank" rel="noopener" style="text-decoration: none; border: 1px solid #2E3A4A; color: #EDF1F5; font-weight: 600; padding: 15px 18px; border-radius: 12px">WhatsApp</a>
+<a href="mailto:sszlabs@gmail.com" style="text-decoration: none; border: 1px solid #2E3A4A; color: #EDF1F5; font-weight: 600; padding: 15px 18px; border-radius: 12px">E-Mail · sszlabs@gmail.com</a>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</template>
+<div id="app"></div>
+<script>
+class DCLogic{constructor(p){this.props=p||{};this.state={}}setState(s){Object.assign(this.state,s);render()}}
+
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { lang: 'de', open: 0, legal: '', contact: false }; }
+  renderVals() {
+    const T = {
+      de: { badge: 'Freie Kapazität für Projekte in der Ostschweiz', h1a: 'Weniger Büroarbeit.', h1b: 'Mehr Kunden.', lead: 'SSZ Labs baut Webseiten, die verkaufen, und KI-Automatisierungen, die Ihre Routinearbeit erledigen – für Schweizer KMU ohne eigene IT-Abteilung.', cta: 'Gratis-Erstgespräch', cta2: 'Beispiele ansehen', trust: 'Fixpreis · Persönliche Betreuung · Deutsch & Englisch',
+        flowTitle: 'Beispiel: Anfrage → Offerte', flow: [{n:1,title:'E-Mail kommt an',text:'Kunde fragt nach einem Angebot'},{n:2,title:'KI liest & versteht',text:'Leistung, Menge, Termin erkannt'},{n:3,title:'Offerte erstellt',text:'Aus Ihrer Preisliste, als PDF'},{n:4,title:'Zur Freigabe',text:'Sie prüfen und senden mit 1 Klick'}], flowFoot: 'Ihr Aufwand', flowTime: '1 Klick',
+        painTitle: 'Kennen Sie das?', pains: ['Abends noch Offerten und Rechnungen schreiben.','Die gleichen Kundenfragen jeden Tag beantworten.','Daten von einem Programm ins andere abtippen.','Eine Webseite, die keine Anfragen bringt.'], painAnswer: 'Genau das automatisieren wir.',
+        servTitle: 'Was wir für Sie bauen', ex: 'Beispiel:', services: [{n:'Webseiten',title:'Webseiten, die Anfragen bringen',text:'Schnell, mobil, bei Google auffindbar – mit klarem Weg zur Kontaktaufnahme.',ex:'Landingpage mit Online-Terminbuchung.'},{n:'Automatisierung',title:'KI erledigt Routinearbeit',text:'E-Mails, Offerten, Rechnungen und Dateneingabe laufen automatisch, Sie behalten die Kontrolle.',ex:'Rechnungen aus E-Mails direkt in die Buchhaltung.'},{n:'Assistenten',title:'Chatbot rund um die Uhr',text:'Ein KI-Assistent beantwortet Kundenfragen auf Ihrer Webseite oder per WhatsApp.',ex:'Öffnungszeiten, Preise und Reservationen, auch nachts.'}],
+        caseTitle: 'Für wen?', caseSub: 'Ideen, was sich in Ihrer Branche automatisieren lässt:', cases: [{who:'Handwerk',text:'Anfragen erfassen, Offerten vorbereiten, Termine planen.'},{who:'Transport & Logistik',text:'Lieferscheine, Adressprüfung und Kunden-Avis automatisch.'},{who:'Gastronomie',text:'Reservationen und Fragen per Chatbot, auch auf WhatsApp.'},{who:'Kleine Shops',text:'Bestellungen, Lager und Kundenservice verbinden.'}],
+        howTitle: 'So einfach geht’s', whereText: 'Ein kleines Team aus dem St. Galler Rheintal. Wir kommen in der Ostschweiz persönlich vorbei und arbeiten online in der ganzen Schweiz.', careTitle: 'Rundum-sorglos-Betreuung', careSub: 'Wir kümmern uns um Server, Domain und Sicherheit – Sie konzentrieren sich auf Ihr Geschäft.', care: [{name:'Care Basic',price:'CHF 69 / Monat',items:['Hosting & Domain in der Schweiz','Tägliche Backups','Sicherheits-Updates','SSL-Zertifikat']},{name:'Care Pro',price:'CHF 189 / Monat',items:['Alles aus Care Basic','Kleine Änderungen an der Webseite','Überwachung Ihrer Automatisierungen','Persönlicher Ansprechpartner']}], careNote: 'Selbst verwaltete Webseiten sind möglich; für Schäden durch eigene Änderungen übernehmen wir keine Gewähr.', refTitle: 'Referenz', refWho: 'Fotostudio, Polen', refText: 'Webseite für ein Fotostudio: modernes Design, Galerie und Kontaktformular.', refQuote: 'Eine sehr professionelle und moderne Webseite, deren Design meinen Stil genau trifft. Ich bin rundum zufrieden, sie gefällt mir sehr.', refName: 'Łukasz Maciejewski, LukArt Foto', pkgTitle: 'Pakete', pkgSub: 'Klare Preise in CHF. Die genaue Offerte erhalten Sie nach dem Gratis-Gespräch.', pkgs: [{name:'Start',price:'ab CHF 1’290',tag:'',items:['Onepager-Webseite','Mobil & Google-optimiert','Kontaktformular','Hosting eingerichtet']},{name:'Business',price:'ab CHF 2’990',tag:'Beliebt',items:['Mehrseitige Webseite','Google-Unternehmensprofil','1 Automatisierung (z. B. Offerten)','3 Monate Betreuung']},{name:'Automation',price:'auf Anfrage',tag:'',items:['Analyse Ihrer Abläufe','Massgeschneiderte KI-Automatisierungen','Chatbot / WhatsApp','Schulung Ihres Teams']}], steps: [{n:'01',title:'Gratis-Gespräch',text:'Wir finden heraus, wo Sie am meisten Zeit verlieren.'},{n:'02',title:'Klarer Vorschlag',text:'Plan und Fixpreis, ohne Überraschungen.'},{n:'03',title:'Umsetzung',text:'Wir bauen, testen und schulen Ihr Team.'},{n:'04',title:'Betreuung',text:'Wir bleiben erreichbar und verbessern laufend.'}],
+        faq: [{q:'Brauche ich technisches Wissen?',a:'Nein. Wir erklären alles verständlich und übernehmen die Technik.'},{q:'Was kostet das?',a:'Nach dem Gratis-Gespräch erhalten Sie einen Fixpreis in CHF.'},{q:'Wie lange dauert ein Projekt?',a:'Das hängt vom Umfang ab. Den Zeitplan besprechen wir im Erstgespräch.'},{q:'Sind meine Daten sicher?',a:'Wir wählen Tools passend zu Ihren Anforderungen an Datenschutz und besprechen das mit Ihnen.'}],
+        contactTitle: 'Wie viel Zeit könnten Sie sparen?', contactText: 'Erzählen Sie uns in 20 Minuten, wie Ihr Alltag aussieht. Wir zeigen Ihnen, was sich automatisieren lässt – kostenlos und unverbindlich.' },
+      en: { badge: 'Now taking new projects in Eastern Switzerland', h1a: 'Less paperwork.', h1b: 'More customers.', lead: 'SSZ Labs builds websites that sell and AI automations that handle your routine work – for Swiss SMEs without their own IT department.', cta: 'Free consultation', cta2: 'See examples', trust: 'Fixed price · Personal support · German & English',
+        flowTitle: 'Example: enquiry → quote', flow: [{n:1,title:'Email arrives',text:'A customer asks for a quote'},{n:2,title:'AI reads & understands',text:'Service, quantity, date detected'},{n:3,title:'Quote created',text:'From your price list, as a PDF'},{n:4,title:'Ready to approve',text:'You check and send with 1 click'}], flowFoot: 'Your effort', flowTime: '1 click',
+        painTitle: 'Sound familiar?', pains: ['Writing quotes and invoices late in the evening.','Answering the same customer questions every day.','Retyping data from one program into another.','A website that brings no enquiries.'], painAnswer: 'That is exactly what we automate.',
+        servTitle: 'What we build for you', ex: 'Example:', services: [{n:'Websites',title:'Websites that bring enquiries',text:'Fast, mobile-ready, easy to find on Google – with a clear path to contact you.',ex:'Landing page with online booking.'},{n:'Automation',title:'AI handles routine work',text:'Emails, quotes, invoices and data entry run automatically, while you stay in control.',ex:'Invoices from emails straight into your accounting.'},{n:'Assistants',title:'Chatbot around the clock',text:'An AI assistant answers customer questions on your website or via WhatsApp.',ex:'Opening hours, prices and bookings, even at night.'}],
+        caseTitle: 'Who is it for?', caseSub: 'Ideas for what can be automated in your trade:', cases: [{who:'Trades & crafts',text:'Capture enquiries, prepare quotes, plan appointments.'},{who:'Transport & logistics',text:'Delivery notes, address checks and customer notices, automatically.'},{who:'Restaurants',text:'Bookings and questions via chatbot, also on WhatsApp.'},{who:'Small shops',text:'Connect orders, stock and customer service.'}],
+        careTitle: 'Worry-free care', careSub: 'We take care of server, domain and security – you focus on your business.', care: [{name:'Care Basic',price:'$79 / month',items:['Hosting & domain in Switzerland','Daily backups','Security updates','SSL certificate']},{name:'Care Pro',price:'$219 / month',items:['Everything in Care Basic','Small changes to your website','Monitoring of your automations','Personal contact person']}], careNote: 'Self-managed websites are possible; we accept no liability for damage caused by your own changes.', refTitle: 'Reference', refWho: 'Photo studio, Poland', refText: 'Website for a photo studio: modern design, gallery and contact form.', refQuote: 'A very professional, modern website with a design that truly reflects my style. I am fully satisfied and like it a lot.', refName: 'Łukasz Maciejewski, LukArt Foto', pkgTitle: 'Packages', pkgSub: 'Clear prices in US dollars. The exact quote follows the free consultation.', pkgs: [{name:'Start',price:'from $1,490',tag:'',items:['One-page website','Mobile & Google-ready','Contact form','Hosting set-up']},{name:'Business',price:'from $3,450',tag:'Popular',items:['Multi-page website','Google Business Profile','1 automation (e.g. quotes)','3 months support']},{name:'Automation',price:'on request',tag:'',items:['Analysis of your processes','Custom AI automations','Chatbot / WhatsApp','Team training']}],
+        howTitle: 'How it works', whereText: 'A small team based in the St. Gallen Rhine Valley. We visit you on site in Eastern Switzerland and work online across the country.', steps: [{n:'01',title:'Free consultation',text:'We find out where you lose the most time.'},{n:'02',title:'Clear proposal',text:'Plan and fixed price, no surprises.'},{n:'03',title:'Implementation',text:'We build, test and train your team.'},{n:'04',title:'Support',text:'We stay available and keep improving.'}],
+        faq: [{q:'Do I need technical knowledge?',a:'No. We explain everything simply and take care of the technology.'},{q:'What does it cost?',a:'After the free consultation you receive a fixed price in US dollars.'},{q:'How long does a project take?',a:'It depends on the scope. We agree on the timeline in the first meeting.'},{q:'Is my data safe?',a:'We choose tools that match your data-protection requirements and discuss this with you.'}],
+        contactTitle: 'How much time could you save?', contactText: 'Tell us in 20 minutes what your day looks like. We will show you what can be automated – free and without obligation.' },
+      pl: { badge: 'Wolne terminy na projekty we wschodniej Szwajcarii', h1a: 'Mniej papierkowej roboty.', h1b: 'Więcej klientów.', lead: 'SSZ Labs tworzy strony internetowe, które sprzedają, oraz automatyzacje AI, które przejmują rutynowe zadania – dla szwajcarskich małych i średnich firm bez własnego działu IT.', cta: 'Bezpłatna konsultacja', cta2: 'Zobacz przykłady', trust: 'Stała cena · Osobista opieka · Niemiecki i angielski',
+        flowTitle: 'Przykład: zapytanie → oferta', flow: [{n:1,title:'Przychodzi e-mail',text:'Klient prosi o ofertę'},{n:2,title:'AI czyta i rozumie',text:'Usługa, ilość, termin rozpoznane'},{n:3,title:'Oferta gotowa',text:'Z Twojego cennika, jako PDF'},{n:4,title:'Do zatwierdzenia',text:'Sprawdzasz i wysyłasz 1 kliknięciem'}], flowFoot: 'Twój nakład pracy', flowTime: '1 kliknięcie',
+        painTitle: 'Brzmi znajomo?', pains: ['Pisanie ofert i faktur późnym wieczorem.','Codzienne odpowiadanie na te same pytania klientów.','Przepisywanie danych z jednego programu do drugiego.','Strona internetowa, która nie przynosi zapytań.'], painAnswer: 'Właśnie to automatyzujemy.',
+        servTitle: 'Co dla Ciebie budujemy', ex: 'Przykład:', services: [{n:'Strony WWW',title:'Strony, które przynoszą zapytania',text:'Szybkie, mobilne, łatwe do znalezienia w Google – z jasną drogą do kontaktu.',ex:'Landing page z rezerwacją terminów online.'},{n:'Automatyzacja',title:'AI przejmuje rutynę',text:'E-maile, oferty, faktury i wprowadzanie danych działają automatycznie, a Ty zachowujesz kontrolę.',ex:'Faktury z e-maili prosto do księgowości.'},{n:'Asystenci',title:'Chatbot przez całą dobę',text:'Asystent AI odpowiada na pytania klientów na Twojej stronie lub przez WhatsApp.',ex:'Godziny otwarcia, ceny i rezerwacje, także w nocy.'}],
+        caseTitle: 'Dla kogo?', caseSub: 'Pomysły, co można zautomatyzować w Twojej branży:', cases: [{who:'Rzemiosło',text:'Przyjmowanie zapytań, przygotowanie ofert, planowanie terminów.'},{who:'Transport i logistyka',text:'Dokumenty dostaw, sprawdzanie adresów i powiadomienia dla klientów – automatycznie.'},{who:'Gastronomia',text:'Rezerwacje i pytania przez chatbota, także na WhatsApp.'},{who:'Małe sklepy',text:'Połączenie zamówień, magazynu i obsługi klienta.'}],
+        careTitle: 'Opieka bez zmartwień', careSub: 'Dbamy o serwer, domenę i bezpieczeństwo – Ty skupiasz się na swojej firmie.', care: [{name:'Care Basic',price:'200 zł / miesiąc',items:['Hosting i domena w Szwajcarii','Codzienne kopie zapasowe','Aktualizacje bezpieczeństwa','Certyfikat SSL']},{name:'Care Pro',price:'400 zł / miesiąc',items:['Wszystko z Care Basic','Drobne zmiany na stronie','Monitorowanie Twoich automatyzacji','Osobisty opiekun']}], careNote: 'Samodzielne zarządzanie stroną jest możliwe; nie odpowiadamy za szkody spowodowane własnymi zmianami.', refTitle: 'Referencje', refWho: 'Studio fotograficzne, Polska', refText: 'Strona dla studia fotograficznego: nowoczesny design, galeria i formularz kontaktowy.', refQuote: 'Bardzo profesjonalna i nowoczesna strona, której design oddaje mój styl. Jestem w pełni usatysfakcjonowany i bardzo mi się podoba.', refName: 'Łukasz Maciejewski, LukArt Foto', pkgTitle: 'Pakiety', pkgSub: 'Jasne ceny w złotych. Ceny dla firm z Polski. Dokładną ofertę otrzymasz po bezpłatnej rozmowie.', pkgs: [{name:'Start',price:'od 2 500 zł',tag:'',items:['Strona typu onepager','Mobilna i zoptymalizowana pod Google','Formularz kontaktowy','Skonfigurowany hosting']},{name:'Business',price:'od 5 000 zł',tag:'Popularny',items:['Strona wielostronicowa','Profil firmy w Google','1 automatyzacja (np. oferty)','3 miesiące opieki']},{name:'Automation',price:'na zapytanie',tag:'',items:['Analiza Twoich procesów','Automatyzacje AI na miarę','Chatbot / WhatsApp','Szkolenie zespołu']}],
+        howTitle: 'Jak to działa', whereText: 'Mały zespół z doliny Renu w kantonie St. Gallen. We wschodniej Szwajcarii przyjeżdżamy osobiście, a online pracujemy w całej Szwajcarii.', steps: [{n:'01',title:'Bezpłatna rozmowa',text:'Ustalamy, gdzie tracisz najwięcej czasu.'},{n:'02',title:'Jasna propozycja',text:'Plan i stała cena, bez niespodzianek.'},{n:'03',title:'Wdrożenie',text:'Budujemy, testujemy i szkolimy Twój zespół.'},{n:'04',title:'Opieka',text:'Jesteśmy dostępni i stale ulepszamy.'}],
+        faq: [{q:'Czy potrzebuję wiedzy technicznej?',a:'Nie. Wszystko wyjaśniamy prosto i zajmujemy się techniką.'},{q:'Ile to kosztuje?',a:'Po bezpłatnej rozmowie otrzymasz stałą cenę w złotych.'},{q:'Jak długo trwa projekt?',a:'To zależy od zakresu. Harmonogram ustalamy na pierwszym spotkaniu.'},{q:'Czy moje dane są bezpieczne?',a:'Dobieramy narzędzia zgodnie z Twoimi wymaganiami dotyczącymi ochrony danych i omawiamy to z Tobą.'}],
+        contactTitle: 'Ile czasu możesz zaoszczędzić?', contactText: 'Opowiedz nam w 20 minut, jak wygląda Twój dzień. Pokażemy, co da się zautomatyzować – bezpłatnie i niezobowiązująco.' },
+      id: { badge: 'Menerima proyek baru di Swiss Timur', h1a: 'Lebih sedikit urusan kantor.', h1b: 'Lebih banyak pelanggan.', lead: 'SSZ Labs membuat situs web yang menjual dan otomatisasi AI yang menangani pekerjaan rutin Anda – untuk UKM di Swiss tanpa departemen IT sendiri.', cta: 'Konsultasi gratis', cta2: 'Lihat contoh', trust: 'Harga tetap · Pendampingan pribadi · Jerman & Inggris',
+        flowTitle: 'Contoh: permintaan → penawaran', flow: [{n:1,title:'Email masuk',text:'Pelanggan meminta penawaran'},{n:2,title:'AI membaca & memahami',text:'Layanan, jumlah, tanggal dikenali'},{n:3,title:'Penawaran dibuat',text:'Dari daftar harga Anda, sebagai PDF'},{n:4,title:'Siap disetujui',text:'Anda periksa dan kirim dengan 1 klik'}], flowFoot: 'Usaha Anda', flowTime: '1 klik',
+        painTitle: 'Terdengar familier?', pains: ['Menulis penawaran dan faktur hingga larut malam.','Menjawab pertanyaan pelanggan yang sama setiap hari.','Mengetik ulang data dari satu program ke program lain.','Situs web yang tidak mendatangkan permintaan.'], painAnswer: 'Itulah yang kami otomatisasi.',
+        servTitle: 'Yang kami buat untuk Anda', ex: 'Contoh:', services: [{n:'Situs web',title:'Situs web yang mendatangkan permintaan',text:'Cepat, ramah seluler, mudah ditemukan di Google – dengan jalur kontak yang jelas.',ex:'Landing page dengan pemesanan jadwal online.'},{n:'Otomatisasi',title:'AI menangani pekerjaan rutin',text:'Email, penawaran, faktur, dan input data berjalan otomatis, Anda tetap memegang kendali.',ex:'Faktur dari email langsung ke pembukuan.'},{n:'Asisten',title:'Chatbot sepanjang waktu',text:'Asisten AI menjawab pertanyaan pelanggan di situs web Anda atau lewat WhatsApp.',ex:'Jam buka, harga, dan reservasi, bahkan di malam hari.'}],
+        caseTitle: 'Untuk siapa?', caseSub: 'Ide tentang apa yang bisa diotomatisasi di bidang usaha Anda:', cases: [{who:'Tukang & kerajinan',text:'Mencatat permintaan, menyiapkan penawaran, menjadwalkan janji.'},{who:'Transportasi & logistik',text:'Surat jalan, pengecekan alamat, dan pemberitahuan pelanggan secara otomatis.'},{who:'Restoran',text:'Reservasi dan pertanyaan lewat chatbot, juga di WhatsApp.'},{who:'Toko kecil',text:'Menghubungkan pesanan, stok, dan layanan pelanggan.'}],
+        careTitle: 'Perawatan tanpa repot', careSub: 'Kami mengurus server, domain, dan keamanan – Anda fokus pada bisnis Anda.', care: [{name:'Care Basic',price:'Rp 1.460.000 / bulan',items:['Hosting & domain di Swiss','Cadangan data harian','Pembaruan keamanan','Sertifikat SSL']},{name:'Care Pro',price:'Rp 4.000.000 / bulan',items:['Semua dari Care Basic','Perubahan kecil pada situs web','Pemantauan otomatisasi Anda','Kontak pribadi']}], careNote: 'Situs web yang dikelola sendiri dimungkinkan; kami tidak bertanggung jawab atas kerusakan akibat perubahan Anda sendiri.', refTitle: 'Referensi', refWho: 'Studio foto, Polandia', refText: 'Situs web untuk studio foto: desain modern, galeri, dan formulir kontak.', refQuote: 'Situs web yang sangat profesional dan modern, dengan desain yang mencerminkan gaya saya. Saya puas dan sangat menyukainya.', refName: 'Łukasz Maciejewski, LukArt Foto', pkgTitle: 'Paket', pkgSub: 'Harga jelas dalam rupiah. Penawaran pasti Anda terima setelah konsultasi gratis.', pkgs: [{name:'Start',price:'mulai Rp 27.400.000',tag:'',items:['Situs web satu halaman','Ramah seluler & Google','Formulir kontak','Hosting disiapkan']},{name:'Business',price:'mulai Rp 63.500.000',tag:'Populer',items:['Situs web multi-halaman','Profil Bisnis Google','1 otomatisasi (mis. penawaran)','Pendampingan 3 bulan']},{name:'Automation',price:'sesuai permintaan',tag:'',items:['Analisis proses Anda','Otomatisasi AI khusus','Chatbot / WhatsApp','Pelatihan tim']}],
+        howTitle: 'Cara kerjanya', whereText: 'Tim kecil dari Lembah Rhein, St. Gallen. Kami datang langsung di Swiss Timur dan bekerja online di seluruh Swiss.', steps: [{n:'01',title:'Konsultasi gratis',text:'Kami mencari tahu di mana Anda paling banyak kehilangan waktu.'},{n:'02',title:'Usulan yang jelas',text:'Rencana dan harga tetap, tanpa kejutan.'},{n:'03',title:'Pelaksanaan',text:'Kami membangun, menguji, dan melatih tim Anda.'},{n:'04',title:'Pendampingan',text:'Kami tetap bisa dihubungi dan terus menyempurnakan.'}],
+        faq: [{q:'Apakah saya perlu pengetahuan teknis?',a:'Tidak. Kami menjelaskan semuanya dengan sederhana dan mengurus teknisnya.'},{q:'Berapa biayanya?',a:'Setelah konsultasi gratis, Anda menerima harga tetap dalam rupiah.'},{q:'Berapa lama sebuah proyek?',a:'Tergantung cakupannya. Jadwalnya kami sepakati di pertemuan pertama.'},{q:'Apakah data saya aman?',a:'Kami memilih alat yang sesuai dengan kebutuhan perlindungan data Anda dan membahasnya bersama Anda.'}],
+        contactTitle: 'Berapa banyak waktu yang bisa Anda hemat?', contactText: 'Ceritakan dalam 20 menit seperti apa hari kerja Anda. Kami tunjukkan apa yang bisa diotomatisasi – gratis dan tanpa kewajiban.' }
+    };
+    const L = {
+      de: { whereText: 'Wir arbeiten online in der ganzen Schweiz und in Polen.', places: ['Schweiz','Polen','Online'], rights: 'Alle Rechte vorbehalten.', impTitle: 'Impressum', privTitle: 'Datenschutz',
+        impText: 'SSZ Labs\nInhaber: Sebastian Zapotoczny\nBahnhofstrasse 28a, 7302 Landquart, Schweiz\nE-Mail: sszlabs@gmail.com\nTelefon: +41 77 538 76 64\n\nUrheberrecht: Texte, Design und Grafiken dieser Webseite sind urheberrechtlich geschützt. Jede Verwendung, Vervielfältigung oder Weitergabe ohne schriftliche Zustimmung von SSZ Labs ist untersagt.',
+        privText: 'Verantwortlich für die Datenbearbeitung ist SSZ Labs (Kontakt siehe Impressum).\n\nWelche Daten: Wenn Sie uns per E-Mail, Telefon oder WhatsApp kontaktieren, bearbeiten wir Ihre Angaben (z. B. Name, Kontaktdaten, Nachricht) nur, um Ihre Anfrage zu beantworten und ein Angebot zu erstellen. Beim Besuch der Webseite speichert der Hosting-Anbieter technische Daten (z. B. IP-Adresse, Zeitpunkt) in Server-Logs.\n\nGoogle Fonts: Diese Webseite lädt Schriften von Google. Dabei wird Ihre IP-Adresse an Google übermittelt.\n\nWeitergabe: Wir verkaufen keine Daten. Eine Weitergabe erfolgt nur an Dienstleister, die wir für den Betrieb brauchen, oder wenn das Gesetz es verlangt.\n\nIhre Rechte: Nach dem Schweizer Datenschutzgesetz (DSG) und, soweit anwendbar, der EU-DSGVO können Sie Auskunft, Berichtigung und Löschung Ihrer Daten verlangen und der Bearbeitung widersprechen. Schreiben Sie dazu an sszlabs@gmail.com.\n\nStand: Dezember 2026' },
+      en: { whereText: 'We work online across Switzerland and Poland.', places: ['Switzerland','Poland','Online'], rights: 'All rights reserved.', impTitle: 'Legal notice', privTitle: 'Privacy policy',
+        impText: 'SSZ Labs\nOwner: Sebastian Zapotoczny\nBahnhofstrasse 28a, 7302 Landquart, Switzerland\nEmail: sszlabs@gmail.com\nPhone: +41 77 538 76 64\n\nCopyright: The texts, design and graphics of this website are protected by copyright. Any use, copying or distribution without the written consent of SSZ Labs is prohibited.',
+        privText: 'SSZ Labs is responsible for processing your data (contact details in the legal notice).\n\nWhat data: When you contact us by email, phone or WhatsApp, we use your details (e.g. name, contact details, message) only to answer your enquiry and prepare a quote. When you visit the website, the hosting provider stores technical data (e.g. IP address, time) in server logs.\n\nGoogle Fonts: This website loads fonts from Google, which sends your IP address to Google.\n\nSharing: We do not sell data. We only share it with service providers we need to run our business, or where the law requires it.\n\nYour rights: Under the Swiss Data Protection Act (FADP) and, where applicable, the EU GDPR, you can request access to, correction or deletion of your data and object to its processing. Write to sszlabs@gmail.com.\n\nLast updated: December 2026' },
+      pl: { whereText: 'Pracujemy online w całej Szwajcarii i w Polsce.', places: ['Szwajcaria','Polska','Online'], rights: 'Wszelkie prawa zastrzeżone.', impTitle: 'Nota prawna', privTitle: 'Polityka prywatności (RODO)',
+        impText: 'SSZ Labs\nWłaściciel: Sebastian Zapotoczny\nBahnhofstrasse 28a, 7302 Landquart, Szwajcaria\nE-mail: sszlabs@gmail.com\nTelefon: +41 77 538 76 64\n\nPrawa autorskie: Teksty, projekt graficzny i grafiki tej strony są chronione prawem autorskim. Wykorzystywanie, kopiowanie lub rozpowszechnianie bez pisemnej zgody SSZ Labs jest zabronione.',
+        privText: 'Administratorem danych jest SSZ Labs (kontakt w nocie prawnej).\n\nJakie dane: Gdy kontaktujesz się z nami przez e-mail, telefon lub WhatsApp, przetwarzamy Twoje dane (np. imię, dane kontaktowe, treść wiadomości) wyłącznie w celu odpowiedzi na zapytanie i przygotowania oferty. Podczas wizyty na stronie dostawca hostingu zapisuje dane techniczne (np. adres IP, czas) w logach serwera.\n\nGoogle Fonts: Strona pobiera czcionki z Google, przez co Twój adres IP jest przekazywany do Google.\n\nPrzekazywanie danych: Nie sprzedajemy danych. Przekazujemy je tylko usługodawcom potrzebnym do prowadzenia działalności lub gdy wymaga tego prawo.\n\nTwoje prawa: Zgodnie ze szwajcarską ustawą o ochronie danych (DSG) oraz, w zakresie mającym zastosowanie, unijnym RODO możesz żądać dostępu do swoich danych, ich sprostowania i usunięcia oraz wnieść sprzeciw wobec przetwarzania. Napisz na sszlabs@gmail.com.\n\nStan na: grudzień 2026' },
+      id: { whereText: 'Kami bekerja online di seluruh Swiss dan Polandia.', places: ['Swiss','Polandia','Online'], rights: 'Hak cipta dilindungi.', impTitle: 'Informasi hukum', privTitle: 'Kebijakan privasi',
+        impText: 'SSZ Labs\nPemilik: Sebastian Zapotoczny\nBahnhofstrasse 28a, 7302 Landquart, Swiss\nEmail: sszlabs@gmail.com\nTelepon: +41 77 538 76 64\n\nHak cipta: Teks, desain, dan grafis situs web ini dilindungi hak cipta. Segala penggunaan, penggandaan, atau penyebaran tanpa izin tertulis dari SSZ Labs dilarang.',
+        privText: 'SSZ Labs bertanggung jawab atas pemrosesan data Anda (kontak lihat informasi hukum).\n\nData apa: Jika Anda menghubungi kami lewat email, telepon, atau WhatsApp, kami memproses data Anda (mis. nama, kontak, pesan) hanya untuk menjawab permintaan Anda dan menyiapkan penawaran. Saat Anda mengunjungi situs ini, penyedia hosting menyimpan data teknis (mis. alamat IP, waktu) dalam log server.\n\nGoogle Fonts: Situs ini memuat font dari Google, sehingga alamat IP Anda dikirim ke Google.\n\nBerbagi data: Kami tidak menjual data. Data hanya dibagikan kepada penyedia layanan yang kami perlukan untuk menjalankan usaha, atau jika diwajibkan hukum.\n\nHak Anda: Berdasarkan Undang-Undang Perlindungan Data Swiss (DSG) dan, bila berlaku, GDPR Uni Eropa, Anda dapat meminta akses, perbaikan, dan penghapusan data Anda serta menolak pemrosesannya. Tulis ke sszlabs@gmail.com.\n\nPembaruan terakhir: Desember 2026' }
+    };
+
+    const X = {
+      de: { badge: 'Schweiz · Polen · Indonesien · weltweit online',
+        lead: 'SSZ Labs bringt KI in Ihren Betrieb: Webseiten, die verkaufen, KI-Agenten, die Ihre Büroarbeit erledigen, KI-Sekretärinnen und individuelle Apps – für KMU in der Schweiz und international.',
+        whereText: 'Unser Sitz ist in Landquart (GR). Wir arbeiten hauptsächlich in der Schweiz, dazu in Polen, Indonesien und ganz Europa – und online weltweit.',
+        places: ['Schweiz','Polen','Indonesien','Europa','Weltweit online'],
+        servTitle: 'Alles rund um KI für Ihren Betrieb',
+        services: [{n:'Webseiten',title:'Webseiten, die Anfragen bringen',text:'Schnell, mobil, bei Google auffindbar – mit klarem Weg zur Kontaktaufnahme. Hosting inklusive.',ex:'Landingpage mit Online-Terminbuchung.'},{n:'KI-Agenten',title:'Bots erledigen Ihre Büroarbeit',text:'Sie lesen E-Mails, prüfen Rechnungen, bereiten Zahlungen vor und antworten Kunden – rund um die Uhr. Sie geben nur noch frei.',ex:'Rechnung kommt per E-Mail → geprüft, verbucht, Zahlung bereit.'},{n:'KI-Sekretärin',title:'Nimmt Anrufe und Termine an',text:'Beantwortet Anrufe, notiert Anliegen, bucht Termine und leitet Wichtiges an Sie weiter.',ex:'Kein verpasster Anruf mehr, auch wenn Sie beim Kunden sind.'},{n:'Chatbots',title:'Chatbot rund um die Uhr',text:'Ein KI-Assistent beantwortet Kundenfragen auf Ihrer Webseite oder per WhatsApp.',ex:'Öffnungszeiten, Preise und Reservationen, auch nachts.'},{n:'Apps & Tools',title:'Eigene Software, schnell gebaut',text:'Mit KI-gestützter Entwicklung (Vibe Coding) bauen wir Apps, Kundenportale und interne Tools in Tagen statt Monaten.',ex:'Offerten-Rechner oder Kundenportal für Ihr Team.'},{n:'Schulung',title:'KI sicher im Alltag nutzen',text:'Wir zeigen Ihrem Team, wie es KI-Werkzeuge für Texte, Offerten und Recherche richtig einsetzt.',ex:'Halbtages-Workshop direkt in Ihrem Betrieb.'}],
+        saveTitle: 'So viel Zeit sparen Sie jeden Tag', saveSub: 'Beispiel eines kleinen Büros: Diese Aufgaben übernehmen KI-Agenten.',
+        saves: [{task:'Posteingang sortieren & beantworten',how:'Der Bot liest jede E-Mail, sortiert sie und schreibt Antwortentwürfe.',min:'45 Min.'},{task:'Rechnungen prüfen & bezahlen',how:'Rechnung erkannt, mit Bestellung abgeglichen, Zahlung vorbereitet – Sie geben frei.',min:'30 Min.'},{task:'Offerten schreiben',how:'Aus Anfrage und Preisliste entsteht eine fertige Offerte als PDF.',min:'40 Min.'},{task:'Telefon & Termine',how:'Die KI-Sekretärin nimmt Anrufe an und trägt Termine in Ihren Kalender ein.',min:'30 Min.'},{task:'Daten abtippen',how:'Daten fliessen automatisch zwischen Ihren Programmen.',min:'20 Min.'}],
+        saveTotalLabel: 'Zusammen', saveTotal: '≈ 2,5 Std. / Tag', saveNote: 'Typische Schätzung. Ihre persönliche Ersparnis berechnen wir im Gratis-Gespräch.',
+        pkgs: [{name:'Start',price:'ab CHF 1’290',tag:'',items:['Onepager-Webseite','Mobil & Google-optimiert','Kontaktformular & WhatsApp-Button','Google-Unternehmensprofil','Hosting & Domain inklusive (3 Monate Care Basic)']},{name:'Business',price:'ab CHF 2’990',tag:'Beliebt',items:['Mehrseitige Webseite','KI-Chatbot auf der Webseite','1 Automatisierung (z. B. E-Mails oder Offerten)','Google-Unternehmensprofil','Hosting & Domain inklusive (3 Monate Care Pro)']},{name:'Automation',price:'auf Anfrage',tag:'',items:['Analyse Ihrer Abläufe','KI-Agenten für E-Mail, Rechnungen & Offerten','KI-Sekretärin für Telefon & Termine','Individuelle Apps & Tools','Schulung Ihres Teams','Hosting & Überwachung inklusive']}],
+        faqAdd: {q:'Wo läuft meine Webseite?',a:'Auf unseren Servern. Wir kümmern uns um Hosting, Domain, Updates und Backups – Sie haben einen festen Ansprechpartner.'} },
+      en: { badge: 'Switzerland · Poland · Indonesia · online worldwide',
+        lead: 'SSZ Labs brings AI into your business: websites that sell, AI agents that do your office work, AI receptionists and custom apps – for SMEs in Switzerland and internationally.',
+        whereText: 'Based in Landquart, Switzerland. We work mainly in Switzerland, as well as in Poland, Indonesia and across Europe – and online worldwide.',
+        places: ['Switzerland','Poland','Indonesia','Europe','Online worldwide'],
+        servTitle: 'Everything AI for your business',
+        services: [{n:'Websites',title:'Websites that bring enquiries',text:'Fast, mobile-ready, easy to find on Google – with a clear path to contact you. Hosting included.',ex:'Landing page with online booking.'},{n:'AI agents',title:'Bots do your office work',text:'They read emails, check invoices, prepare payments and reply to customers – around the clock. You just approve.',ex:'Invoice arrives by email → checked, booked, payment ready.'},{n:'AI receptionist',title:'Answers calls and books appointments',text:'Answers calls, notes requests, books appointments and forwards what matters to you.',ex:'No more missed calls, even when you are with a customer.'},{n:'Chatbots',title:'Chatbot around the clock',text:'An AI assistant answers customer questions on your website or via WhatsApp.',ex:'Opening hours, prices and bookings, even at night.'},{n:'Apps & tools',title:'Your own software, built fast',text:'With AI-assisted development (vibe coding) we build apps, customer portals and internal tools in days instead of months.',ex:'Quote calculator or customer portal for your team.'},{n:'Training',title:'Use AI safely every day',text:'We show your team how to use AI tools properly for texts, quotes and research.',ex:'Half-day workshop at your company.'}],
+        saveTitle: 'How much time you save every day', saveSub: 'Example of a small office: AI agents take over these tasks.',
+        saves: [{task:'Sorting & answering the inbox',how:'The bot reads every email, sorts it and drafts replies.',min:'45 min'},{task:'Checking & paying invoices',how:'Invoice recognised, matched to the order, payment prepared – you approve.',min:'30 min'},{task:'Writing quotes',how:'An enquiry and your price list become a finished PDF quote.',min:'40 min'},{task:'Phone & appointments',how:'The AI receptionist answers calls and adds appointments to your calendar.',min:'30 min'},{task:'Retyping data',how:'Data flows automatically between your programs.',min:'20 min'}],
+        saveTotalLabel: 'In total', saveTotal: '≈ 2.5 h / day', saveNote: 'Typical estimate. We calculate your personal savings in the free consultation.',
+        pkgs: [{name:'Start',price:'from $1,490',tag:'',items:['One-page website','Mobile & Google-ready','Contact form & WhatsApp button','Google Business Profile','Hosting & domain included (3 months Care Basic)']},{name:'Business',price:'from $3,450',tag:'Popular',items:['Multi-page website','AI chatbot on your website','1 automation (e.g. emails or quotes)','Google Business Profile','Hosting & domain included (3 months Care Pro)']},{name:'Automation',price:'on request',tag:'',items:['Analysis of your processes','AI agents for email, invoices & quotes','AI receptionist for phone & appointments','Custom apps & tools','Team training','Hosting & monitoring included']}],
+        faqAdd: {q:'Where does my website run?',a:'On our servers. We take care of hosting, domain, updates and backups – and you have one fixed contact person.'} },
+      pl: { badge: 'Szwajcaria · Polska · Indonezja · online na całym świecie',
+        lead: 'SSZ Labs wprowadza AI do Twojej firmy: strony, które sprzedają, agenci AI, którzy wykonują pracę biurową, wirtualne sekretarki AI i aplikacje na miarę – dla małych i średnich firm w Szwajcarii i na świecie.',
+        whereText: 'Nasza siedziba jest w Landquart w Szwajcarii. Działamy głównie w Szwajcarii, a także w Polsce, Indonezji i w całej Europie – i online na całym świecie.',
+        places: ['Szwajcaria','Polska','Indonezja','Europa','Online na całym świecie'],
+        servTitle: 'Wszystko, co związane z AI, dla Twojej firmy',
+        services: [{n:'Strony WWW',title:'Strony, które przynoszą zapytania',text:'Szybkie, mobilne, łatwe do znalezienia w Google – z jasną drogą do kontaktu. Hosting w cenie.',ex:'Landing page z rezerwacją terminów online.'},{n:'Agenci AI',title:'Boty wykonują pracę biurową',text:'Czytają e-maile, sprawdzają faktury, przygotowują płatności i odpisują klientom – przez całą dobę. Ty tylko zatwierdzasz.',ex:'Faktura przychodzi e-mailem → sprawdzona, zaksięgowana, przelew gotowy.'},{n:'Sekretarka AI',title:'Odbiera telefony i umawia terminy',text:'Odbiera połączenia, notuje sprawy, umawia terminy i przekazuje Ci to, co ważne.',ex:'Koniec z nieodebranymi telefonami, nawet gdy jesteś u klienta.'},{n:'Chatboty',title:'Chatbot przez całą dobę',text:'Asystent AI odpowiada na pytania klientów na Twojej stronie lub przez WhatsApp.',ex:'Godziny otwarcia, ceny i rezerwacje, także w nocy.'},{n:'Aplikacje',title:'Własne oprogramowanie, szybko',text:'Dzięki programowaniu z pomocą AI (vibe coding) budujemy aplikacje, portale dla klientów i narzędzia wewnętrzne w dni, a nie miesiące.',ex:'Kalkulator ofert lub portal klienta dla Twojego zespołu.'},{n:'Szkolenia',title:'Bezpieczne korzystanie z AI na co dzień',text:'Pokazujemy Twojemu zespołowi, jak dobrze używać narzędzi AI do tekstów, ofert i wyszukiwania informacji.',ex:'Półdniowe warsztaty w Twojej firmie.'}],
+        saveTitle: 'Tyle czasu oszczędzasz każdego dnia', saveSub: 'Przykład małego biura: te zadania przejmują agenci AI.',
+        saves: [{task:'Sortowanie i odpowiadanie na pocztę',how:'Bot czyta każdy e-mail, sortuje go i pisze szkice odpowiedzi.',min:'45 min'},{task:'Sprawdzanie i opłacanie faktur',how:'Faktura rozpoznana, porównana z zamówieniem, przelew przygotowany – Ty zatwierdzasz.',min:'30 min'},{task:'Pisanie ofert',how:'Z zapytania i cennika powstaje gotowa oferta w PDF.',min:'40 min'},{task:'Telefony i terminy',how:'Sekretarka AI odbiera połączenia i wpisuje terminy do kalendarza.',min:'30 min'},{task:'Przepisywanie danych',how:'Dane same przechodzą między Twoimi programami.',min:'20 min'}],
+        saveTotalLabel: 'Razem', saveTotal: '≈ 2,5 godz. / dzień', saveNote: 'Typowe szacunki. Twoją oszczędność policzymy podczas bezpłatnej rozmowy.',
+        pkgs: [{name:'Start',price:'od 2 500 zł',tag:'',items:['Strona typu onepager','Mobilna i zoptymalizowana pod Google','Formularz kontaktowy i przycisk WhatsApp','Profil firmy w Google','Hosting i domena w cenie (3 miesiące Care Basic)']},{name:'Business',price:'od 5 000 zł',tag:'Popularny',items:['Strona wielostronicowa','Chatbot AI na stronie','1 automatyzacja (np. e-maile lub oferty)','Profil firmy w Google','Hosting i domena w cenie (3 miesiące Care Pro)']},{name:'Automation',price:'na zapytanie',tag:'',items:['Analiza Twoich procesów','Agenci AI do poczty, faktur i ofert','Sekretarka AI do telefonów i terminów','Aplikacje i narzędzia na miarę','Szkolenie zespołu','Hosting i monitoring w cenie']}],
+        faqAdd: {q:'Gdzie działa moja strona?',a:'Na naszych serwerach. Zajmujemy się hostingiem, domeną, aktualizacjami i kopiami zapasowymi – a Ty masz jednego stałego opiekuna.'} },
+      id: { badge: 'Swiss · Polandia · Indonesia · online di seluruh dunia',
+        lead: 'SSZ Labs membawa AI ke bisnis Anda: situs web yang menjual, agen AI yang mengerjakan urusan kantor, resepsionis AI, dan aplikasi khusus – untuk UKM di Swiss dan internasional.',
+        whereText: 'Berkantor di Landquart, Swiss. Kami bekerja terutama di Swiss, juga di Polandia, Indonesia, dan seluruh Eropa – serta online di seluruh dunia.',
+        places: ['Swiss','Polandia','Indonesia','Eropa','Online di seluruh dunia'],
+        servTitle: 'Semua tentang AI untuk bisnis Anda',
+        services: [{n:'Situs web',title:'Situs web yang mendatangkan permintaan',text:'Cepat, ramah seluler, mudah ditemukan di Google – dengan jalur kontak yang jelas. Termasuk hosting.',ex:'Landing page dengan pemesanan jadwal online.'},{n:'Agen AI',title:'Bot mengerjakan urusan kantor',text:'Membaca email, memeriksa faktur, menyiapkan pembayaran, dan membalas pelanggan – sepanjang waktu. Anda cukup menyetujui.',ex:'Faktur masuk lewat email → diperiksa, dicatat, pembayaran siap.'},{n:'Resepsionis AI',title:'Menjawab telepon dan membuat janji',text:'Menjawab panggilan, mencatat keperluan, menjadwalkan janji, dan meneruskan hal penting kepada Anda.',ex:'Tidak ada lagi panggilan terlewat, bahkan saat Anda di tempat pelanggan.'},{n:'Chatbot',title:'Chatbot sepanjang waktu',text:'Asisten AI menjawab pertanyaan pelanggan di situs web Anda atau lewat WhatsApp.',ex:'Jam buka, harga, dan reservasi, bahkan di malam hari.'},{n:'Aplikasi',title:'Perangkat lunak sendiri, dibuat cepat',text:'Dengan pengembangan berbantuan AI (vibe coding) kami membuat aplikasi, portal pelanggan, dan alat internal dalam hitungan hari, bukan bulan.',ex:'Kalkulator penawaran atau portal pelanggan untuk tim Anda.'},{n:'Pelatihan',title:'Memakai AI dengan aman setiap hari',text:'Kami menunjukkan kepada tim Anda cara memakai alat AI dengan benar untuk teks, penawaran, dan riset.',ex:'Workshop setengah hari di perusahaan Anda.'}],
+        saveTitle: 'Sebanyak ini waktu yang Anda hemat setiap hari', saveSub: 'Contoh kantor kecil: tugas-tugas ini diambil alih oleh agen AI.',
+        saves: [{task:'Menyortir & membalas email',how:'Bot membaca setiap email, menyortirnya, dan menulis draf balasan.',min:'45 mnt'},{task:'Memeriksa & membayar faktur',how:'Faktur dikenali, dicocokkan dengan pesanan, pembayaran disiapkan – Anda menyetujui.',min:'30 mnt'},{task:'Menulis penawaran',how:'Dari permintaan dan daftar harga jadi penawaran PDF yang siap kirim.',min:'40 mnt'},{task:'Telepon & janji temu',how:'Resepsionis AI menjawab telepon dan mencatat janji di kalender Anda.',min:'30 mnt'},{task:'Mengetik ulang data',how:'Data berpindah otomatis antar program Anda.',min:'20 mnt'}],
+        saveTotalLabel: 'Total', saveTotal: '≈ 2,5 jam / hari', saveNote: 'Perkiraan umum. Penghematan Anda kami hitung saat konsultasi gratis.',
+        pkgs: [{name:'Start',price:'mulai Rp 27.400.000',tag:'',items:['Situs web satu halaman','Ramah seluler & Google','Formulir kontak & tombol WhatsApp','Profil Bisnis Google','Termasuk hosting & domain (3 bulan Care Basic)']},{name:'Business',price:'mulai Rp 63.500.000',tag:'Populer',items:['Situs web multi-halaman','Chatbot AI di situs web','1 otomatisasi (mis. email atau penawaran)','Profil Bisnis Google','Termasuk hosting & domain (3 bulan Care Pro)']},{name:'Automation',price:'sesuai permintaan',tag:'',items:['Analisis proses Anda','Agen AI untuk email, faktur & penawaran','Resepsionis AI untuk telepon & janji temu','Aplikasi & alat khusus','Pelatihan tim','Termasuk hosting & pemantauan']}],
+        faqAdd: {q:'Di mana situs web saya berjalan?',a:'Di server kami. Kami mengurus hosting, domain, pembaruan, dan cadangan data – Anda punya satu kontak tetap.'} }
+    };
+
+    const Y = {
+      de: { aboutTitle: 'Wer ich bin', aboutText1: 'Ich heisse Sebastian Zapotoczny und führe ein Transportunternehmen in Polen. Ich weiss, wie viel Zeit die täglichen Aufgaben kosten: Routen planen, Staus umfahren und den schnellsten Weg finden.', aboutText2: 'Mit künstlicher Intelligenz beschäftige ich mich, weil sie diese Zeit verkürzen kann. Manchmal genügt ein Sprachbefehl, um eine Route zu planen. Deshalb habe ich SSZ Labs gegründet: Ich helfe anderen Firmen, Zeit zu sparen, so wie ich sie auch in meinem eigenen Betrieb sparen will.', badge: 'Freie Termine für neue Projekte – weltweit', updated: 'Zuletzt aktualisiert: 20. Dezember 2026 · wird laufend gepflegt',
+        pickWay: 'Wählen Sie, wie Sie uns erreichen möchten – das Erstgespräch ist kostenlos und unverbindlich.', callCH: 'Anrufen Schweiz', callPL: 'Anrufen Polen', close: 'Schliessen',
+        impText: 'SSZ Labs\nInhaber: Sebastian Zapotoczny\nBahnhofstrasse 28a, 7302 Landquart, Schweiz\nE-Mail: sszlabs@gmail.com\nTelefon: +41 77 538 76 64 (CH), +48 728 189 972 (PL)\n\nHaftungsausschluss: Wir prüfen die Inhalte dieser Webseite sorgfältig, übernehmen aber keine Gewähr für Richtigkeit, Vollständigkeit und Aktualität. Haftungsansprüche wegen Schäden aus der Nutzung der Inhalte sind ausgeschlossen, soweit gesetzlich zulässig.\n\nLinks: Für Inhalte externer Webseiten sind ausschliesslich deren Betreiber verantwortlich.\n\nUrheberrecht: Texte, Design und Grafiken dieser Webseite sind urheberrechtlich geschützt. Jede Verwendung, Vervielfältigung oder Weitergabe ohne schriftliche Zustimmung von SSZ Labs ist untersagt.\n\nBilder: Alle auf dieser Webseite gezeigten Fotos und Bildschirmfotos von Kundenprojekten werden mit schriftlicher, unterzeichneter Zustimmung der jeweiligen Inhaber veröffentlicht. Die Rechte verbleiben bei den Urhebern.\n\nAnwendbares Recht: Es gilt Schweizer Recht. Gerichtsstand ist, soweit zulässig, Landquart (GR). Zwingende Verbraucherschutzrechte Ihres Wohnsitzlandes bleiben unberührt.',
+        privText: 'Verantwortlich: SSZ Labs, Sebastian Zapotoczny, Bahnhofstrasse 28a, 7302 Landquart, Schweiz, sszlabs@gmail.com.\n\nWelche Daten: Wenn Sie uns per E-Mail, Telefon oder WhatsApp kontaktieren, bearbeiten wir Ihre Angaben (z. B. Name, Kontaktdaten, Nachricht), um Ihre Anfrage zu beantworten und ein Angebot zu erstellen. Beim Besuch der Webseite speichert der Hosting-Anbieter technische Daten (z. B. IP-Adresse, Zeitpunkt) in Server-Logs.\n\nRechtsgrundlagen (DSGVO): Vertragsanbahnung und -erfüllung (Art. 6 Abs. 1 lit. b), berechtigtes Interesse am sicheren Betrieb der Webseite (lit. f) sowie Ihre Einwilligung (lit. a).\n\nSpeicherdauer: Nur so lange, wie es für den Zweck nötig ist oder das Gesetz es verlangt (z. B. Aufbewahrungspflichten für Buchhaltung).\n\nDrittanbieter: Google Fonts (Schriften, Ihre IP-Adresse wird an Google übermittelt), WhatsApp (Meta), wenn Sie uns darüber kontaktieren. Dabei können Daten in Länder ausserhalb der Schweiz/EU, z. B. die USA, übermittelt werden; dies geschieht auf Grundlage von Standardvertragsklauseln oder anerkannten Datenschutzrahmen.\n\nCookies: Diese Webseite setzt keine Tracking- oder Werbe-Cookies.\n\nWeitergabe: Wir verkaufen keine Daten. Eine Weitergabe erfolgt nur an Dienstleister, die wir für den Betrieb brauchen, oder wenn das Gesetz es verlangt.\n\nIhre Rechte: Nach dem Schweizer Datenschutzgesetz (DSG) und der EU-DSGVO haben Sie das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch und Widerruf Ihrer Einwilligung. Schreiben Sie an sszlabs@gmail.com. Sie können sich zudem bei einer Aufsichtsbehörde beschweren, z. B. beim EDÖB (Schweiz), beim UODO (Polen) oder bei der Behörde Ihres Wohnsitzlandes.\n\nStand: 17. Dezember 2026' },
+      en: { aboutTitle: 'Who I am', aboutText1: 'My name is Sebastian Zapotoczny and I run a transport company in Poland. I know how much time everyday tasks take: planning routes, avoiding traffic jams and finding the fastest way.', aboutText2: 'I turned to artificial intelligence because it can cut that time. Sometimes a voice command is enough to plan a route. That is why I created SSZ Labs: I help other companies save time, just as I want to save it in my own.', badge: 'Now taking new projects – worldwide', updated: 'Last updated: 20 December 2026 · maintained continuously',
+        pickWay: 'Choose how you would like to reach us – the first consultation is free and without obligation.', callCH: 'Call Switzerland', callPL: 'Call Poland', close: 'Close',
+        impText: 'SSZ Labs\nOwner: Sebastian Zapotoczny\nBahnhofstrasse 28a, 7302 Landquart, Switzerland\nEmail: sszlabs@gmail.com\nPhone: +41 77 538 76 64 (CH), +48 728 189 972 (PL)\n\nDisclaimer: We check the content of this website carefully but give no guarantee that it is correct, complete or up to date. Liability for damage arising from the use of this content is excluded to the extent permitted by law.\n\nLinks: The operators of external websites are solely responsible for their content.\n\nCopyright: The texts, design and graphics of this website are protected by copyright. Any use, copying or distribution without the written consent of SSZ Labs is prohibited.\n\nImages: All photos and screenshots of client projects shown on this website are published with the written, signed consent of their owners. All rights remain with the creators.\n\nApplicable law: Swiss law applies. Place of jurisdiction, where permitted, is Landquart (GR), Switzerland. Mandatory consumer protection rights of your country of residence remain unaffected.',
+        privText: 'Controller: SSZ Labs, Sebastian Zapotoczny, Bahnhofstrasse 28a, 7302 Landquart, Switzerland, sszlabs@gmail.com.\n\nWhat data: When you contact us by email, phone or WhatsApp, we use your details (e.g. name, contact details, message) to answer your enquiry and prepare a quote. When you visit the website, the hosting provider stores technical data (e.g. IP address, time) in server logs.\n\nLegal bases (GDPR): steps prior to and performance of a contract (Art. 6(1)(b)), legitimate interest in operating the website securely (Art. 6(1)(f)) and your consent (Art. 6(1)(a)).\n\nRetention: Only as long as needed for the purpose or required by law (e.g. accounting record-keeping).\n\nThird parties: Google Fonts (fonts; your IP address is sent to Google) and WhatsApp (Meta) if you contact us that way. Data may be transferred to countries outside Switzerland/the EU, such as the USA, on the basis of standard contractual clauses or recognised data-protection frameworks.\n\nCookies: This website sets no tracking or advertising cookies.\n\nSharing: We do not sell data. We only share it with service providers we need to run our business, or where the law requires it.\n\nYour rights: Under the Swiss Data Protection Act (FADP) and the EU GDPR you have the right of access, correction, deletion, restriction, data portability, objection and withdrawal of consent. Write to sszlabs@gmail.com. You may also complain to a supervisory authority, e.g. the FDPIC (Switzerland), UODO (Poland) or the authority in your country of residence.\n\nLast updated: 17 December 2026' },
+      pl: { aboutTitle: 'Kim jestem', aboutText1: 'Nazywam się Sebastian Zapotoczny i prowadzę firmę transportową w Polsce. Wiem, ile czasu zabierają codzienne sprawy, takie jak planowanie tras, omijanie korków i szukanie najszybszej drogi.', aboutText2: 'Zająłem się sztuczną inteligencją, bo potrafi ten czas skrócić. Czasem wystarczy polecenie głosowe, żeby zaplanować trasę. Dlatego stworzyłem SSZ Labs: pomagam innym firmom oszczędzać czas tak, jak sam chcę go oszczędzać u siebie.', badge: 'Wolne terminy na nowe projekty – na całym świecie', updated: 'Ostatnia aktualizacja: 20 grudnia 2026 · strona aktualizowana na bieżąco',
+        pickWay: 'Wybierz, jak chcesz się z nami skontaktować – pierwsza rozmowa jest bezpłatna i niezobowiązująca.', callCH: 'Zadzwoń – Szwajcaria', callPL: 'Zadzwoń – Polska', close: 'Zamknij',
+        impText: 'SSZ Labs\nWłaściciel: Sebastian Zapotoczny\nBahnhofstrasse 28a, 7302 Landquart, Szwajcaria\nE-mail: sszlabs@gmail.com\nTelefon: +41 77 538 76 64 (CH), +48 728 189 972 (PL)\n\nWyłączenie odpowiedzialności: Starannie sprawdzamy treści tej strony, ale nie gwarantujemy ich poprawności, kompletności ani aktualności. Odpowiedzialność za szkody wynikające z korzystania z tych treści jest wyłączona w zakresie dozwolonym przez prawo.\n\nLinki: Za treści stron zewnętrznych odpowiadają wyłącznie ich operatorzy.\n\nPrawa autorskie: Teksty, projekt graficzny i grafiki tej strony są chronione prawem autorskim. Wykorzystywanie, kopiowanie lub rozpowszechnianie bez pisemnej zgody SSZ Labs jest zabronione.\n\nZdjęcia: Wszystkie zdjęcia i zrzuty ekranu projektów klientów pokazane na tej stronie są publikowane za pisemną, podpisaną zgodą ich właścicieli. Prawa pozostają przy autorach.\n\nPrawo właściwe: Obowiązuje prawo szwajcarskie. Sądem właściwym, w zakresie dozwolonym przez prawo, jest Landquart (GR), Szwajcaria. Bezwzględnie obowiązujące prawa konsumenta w kraju zamieszkania pozostają nienaruszone.',
+        privText: 'Administrator danych: SSZ Labs, Sebastian Zapotoczny, Bahnhofstrasse 28a, 7302 Landquart, Szwajcaria, sszlabs@gmail.com.\n\nJakie dane: Gdy kontaktujesz się z nami przez e-mail, telefon lub WhatsApp, przetwarzamy Twoje dane (np. imię, dane kontaktowe, treść wiadomości), aby odpowiedzieć na zapytanie i przygotować ofertę. Podczas wizyty na stronie dostawca hostingu zapisuje dane techniczne (np. adres IP, czas) w logach serwera.\n\nPodstawy prawne (RODO): działania przed zawarciem umowy i jej wykonanie (art. 6 ust. 1 lit. b), prawnie uzasadniony interes w bezpiecznym działaniu strony (lit. f) oraz Twoja zgoda (lit. a).\n\nOkres przechowywania: Tylko tak długo, jak jest to potrzebne do celu lub wymagane przez prawo (np. obowiązki księgowe).\n\nPodmioty trzecie: Google Fonts (czcionki; Twój adres IP jest przekazywany do Google) oraz WhatsApp (Meta), jeśli kontaktujesz się z nami tą drogą. Dane mogą być przekazywane do krajów spoza Szwajcarii/UE, np. do USA, na podstawie standardowych klauzul umownych lub uznanych ram ochrony danych.\n\nPliki cookies: Strona nie używa plików cookies śledzących ani reklamowych.\n\nPrzekazywanie danych: Nie sprzedajemy danych. Przekazujemy je tylko usługodawcom potrzebnym do prowadzenia działalności lub gdy wymaga tego prawo.\n\nTwoje prawa: Zgodnie ze szwajcarską ustawą o ochronie danych (DSG) i RODO masz prawo do dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia, sprzeciwu oraz cofnięcia zgody. Napisz na sszlabs@gmail.com. Możesz też złożyć skargę do organu nadzorczego, np. Prezesa UODO (Polska), FDPIC/EDÖB (Szwajcaria) lub organu w kraju zamieszkania.\n\nStan na: 17 grudnia 2026' },
+      id: { aboutTitle: 'Tentang saya', aboutText1: 'Nama saya Sebastian Zapotoczny dan saya menjalankan perusahaan transportasi di Polandia. Saya tahu berapa banyak waktu yang habis untuk urusan sehari-hari: merencanakan rute, menghindari kemacetan, dan mencari jalan tercepat.', aboutText2: 'Saya menekuni kecerdasan buatan karena teknologi ini dapat menghemat waktu tersebut. Kadang satu perintah suara sudah cukup untuk merencanakan rute. Karena itulah saya mendirikan SSZ Labs: saya membantu perusahaan lain menghemat waktu, seperti yang ingin saya lakukan di perusahaan saya sendiri.', badge: 'Menerima proyek baru – di seluruh dunia', updated: 'Terakhir diperbarui: 20 Desember 2026 · diperbarui secara berkala',
+        pickWay: 'Pilih cara menghubungi kami – konsultasi pertama gratis dan tanpa kewajiban.', callCH: 'Telepon Swiss', callPL: 'Telepon Polandia', close: 'Tutup',
+        impText: 'SSZ Labs\nPemilik: Sebastian Zapotoczny\nBahnhofstrasse 28a, 7302 Landquart, Swiss\nEmail: sszlabs@gmail.com\nTelepon: +41 77 538 76 64 (CH), +48 728 189 972 (PL)\n\nPenafian: Kami memeriksa isi situs web ini dengan cermat, namun tidak menjamin kebenaran, kelengkapan, atau kemutakhirannya. Tanggung jawab atas kerugian akibat penggunaan isi ini dikecualikan sejauh diizinkan oleh hukum.\n\nTautan: Isi situs web eksternal sepenuhnya menjadi tanggung jawab pengelolanya.\n\nHak cipta: Teks, desain, dan grafis situs web ini dilindungi hak cipta. Segala penggunaan, penggandaan, atau penyebaran tanpa izin tertulis dari SSZ Labs dilarang.\n\nGambar: Semua foto dan tangkapan layar proyek pelanggan di situs ini dipublikasikan dengan persetujuan tertulis yang ditandatangani oleh pemiliknya. Hak tetap pada pembuatnya.\n\nHukum yang berlaku: Berlaku hukum Swiss. Tempat yurisdiksi, sejauh diizinkan, adalah Landquart (GR), Swiss. Hak perlindungan konsumen yang wajib di negara tempat tinggal Anda tetap berlaku.',
+        privText: 'Pengendali data: SSZ Labs, Sebastian Zapotoczny, Bahnhofstrasse 28a, 7302 Landquart, Swiss, sszlabs@gmail.com.\n\nData apa: Jika Anda menghubungi kami lewat email, telepon, atau WhatsApp, kami memproses data Anda (mis. nama, kontak, pesan) untuk menjawab permintaan Anda dan menyiapkan penawaran. Saat Anda mengunjungi situs ini, penyedia hosting menyimpan data teknis (mis. alamat IP, waktu) dalam log server.\n\nDasar hukum (GDPR): langkah sebelum dan pelaksanaan kontrak (Pasal 6(1)(b)), kepentingan sah untuk mengoperasikan situs dengan aman (Pasal 6(1)(f)), dan persetujuan Anda (Pasal 6(1)(a)). Bagi pengguna di Indonesia juga berlaku UU Pelindungan Data Pribadi (UU PDP).\n\nMasa penyimpanan: Hanya selama diperlukan untuk tujuannya atau diwajibkan oleh hukum (mis. kewajiban pembukuan).\n\nPihak ketiga: Google Fonts (font; alamat IP Anda dikirim ke Google) dan WhatsApp (Meta) jika Anda menghubungi kami lewat sana. Data dapat ditransfer ke negara di luar Swiss/UE, seperti AS, berdasarkan klausul kontrak standar atau kerangka perlindungan data yang diakui.\n\nCookie: Situs ini tidak memakai cookie pelacak atau iklan.\n\nBerbagi data: Kami tidak menjual data. Data hanya dibagikan kepada penyedia layanan yang kami perlukan, atau jika diwajibkan hukum.\n\nHak Anda: Anda berhak atas akses, perbaikan, penghapusan, pembatasan, portabilitas data, keberatan, dan penarikan persetujuan. Tulis ke sszlabs@gmail.com. Anda juga dapat mengadu ke otoritas pengawas di negara Anda.\n\nPembaruan terakhir: 17 Desember 2026' }
+    };
+    const cur = this.state.lang;
+    const t = { ...T[cur], ...L[cur], ...X[cur], ...Y[cur], faq: [...T[cur].faq, X[cur].faqAdd] };
+    const names = { de: 'Deutsch', en: 'English', pl: 'Polski', id: 'Bahasa Indonesia' };
+    const langs = ['de','en','pl','id'].map((c) => ({ code: c.toUpperCase(), name: names[c], pick: () => this.setState({ lang: c }),
+      style: 'min-width:48px;min-height:44px;border-radius:10px;font-weight:600;font-size:14px;border:1px solid ' + (c === cur ? '#8FD3FF;background:#8FD3FF;color:#0B0E13' : '#2E3A4A;background:transparent;color:#EDF1F5') }));
+    const faq = t.faq.map((x, i) => ({ ...x, open: this.state.open === i, sign: this.state.open === i ? '−' : '+', toggle: () => this.setState({ open: this.state.open === i ? -1 : i }) }));
+    const pkgs = t.pkgs.map((k) => ({ ...k, box: 'border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px;background:#121821;border:' + (k.tag ? '2px solid #FFB36B' : '1px solid #222C39') }));
+    const lg = this.state.legal;
+    const impOpen = lg === 'imp', privOpen = lg === 'priv';
+    const showImp = () => this.setState({ legal: lg === 'imp' ? '' : 'imp' });
+    const showPriv = () => this.setState({ legal: lg === 'priv' ? '' : 'priv' });
+    const contactOpen = this.state.contact;
+    const openContact = (e) => { if (e) e.preventDefault(); this.setState({ contact: true }); };
+    const closeContact = () => this.setState({ contact: false });
+    return { t, langs, faq, pkgs, impOpen, privOpen, showImp, showPriv, contactOpen, openContact, closeContact };
+  }
+}
+
+const comp=new Component({});
+function get(scope,path){return path.trim().split('.').reduce((o,k)=>o==null?o:o[k],scope)}
+function sub(str,scope){return str.replace(/\{\{([^}]+)\}\}/g,(m,p)=>{const v=get(scope,p);return v==null?'':v})}
+function single(str){const m=str.match(/^\s*\{\{([^}]+)\}\}\s*$/);return m?m[1]:null}
+function proc(node,scope,out){
+ if(node.nodeType===3){out.appendChild(document.createTextNode(sub(node.textContent,scope)));return}
+ if(node.nodeType!==1)return;
+ const tag=node.tagName.toLowerCase();
+ if(tag==='sc-for'){const list=get(scope,single(node.getAttribute('list')))||[];const as=node.getAttribute('as');
+  list.forEach(it=>{const s=Object.create(scope);s[as]=it;node.childNodes.forEach(c=>proc(c,s,out))});return}
+ if(tag==='sc-if'){if(get(scope,single(node.getAttribute('value'))))node.childNodes.forEach(c=>proc(c,scope,out));return}
+ const el=document.createElement(tag);
+ for(const a of node.attributes){if(a.name.startsWith('hint-'))continue;
+  if(a.name==='onclick'){const f=get(scope,single(a.value));if(f)el.addEventListener('click',f);continue}
+  el.setAttribute(a.name,sub(a.value,scope))}
+ node.childNodes.forEach(c=>proc(c,scope,el));out.appendChild(el)}
+const tpl=document.getElementById('tpl');
+function render(){const y=scrollY;const root=document.getElementById('app');root.innerHTML='';
+ const vals=comp.renderVals();tpl.content.childNodes.forEach(c=>proc(c,vals,root));
+ document.documentElement.lang=comp.state.lang;scrollTo(0,y)}
+render();setTimeout(()=>document.getElementById("app").classList.add("static"),3000);
+</script>
+</body>
+</html>
