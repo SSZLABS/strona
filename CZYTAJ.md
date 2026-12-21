@@ -23,6 +23,8 @@ Kliknij dwa razy `index.html`. Strona otwiera się po niemiecku, język zmienisz
 - **Globus w kosmosie** – napis SSZ LABS na kręcącym się globusie (Landquart, Polska, Indonezja)
 - Pakiety z cenami, referencje, „Kim jestem”, FAQ i kontakt
 
+- **Stopka** – data ostatniej aktualizacji i zielona migająca kropka „strona aktualizowana na bieżąco”
+
 Kto ma w systemie włączone „ogranicz animacje”, zobaczy od razu gotowe wyniki, bez ruchu.
 
 ## Dane w tradingu i turnieju
@@ -57,3 +59,9 @@ scp index.html sebastian.jpg referencja-studio.png root@187.7.67.2:/var/www/ssz-
 ```
 
 Odśwież https://sszlabs.com i gotowe.
+
+## Data aktualizacji w stopce
+- Data **ustawia się sama** – nie wpisuj jej ręcznie w `index.html`
+- Strona pokazuje moment, w którym plik `index.html` ostatnio trafił na serwer (komendą `scp` powyżej)
+- Na komputerze, po otwarciu pliku, zobaczysz datę ostatniego zapisu pliku
+- Nie piszemy „aktualizacja co godzinę”, bo to nieprawda – strona zmienia się tylko wtedy, gdy coś poprawimy i wrzucimy
