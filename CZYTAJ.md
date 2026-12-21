@@ -13,10 +13,23 @@ Te trzy pliki muszą leżeć w jednym folderze.
 Kliknij dwa razy `index.html`.
 
 ## Gdzie strona jest w internecie
-- Do oglądania: https://sszlabs.github.io/strona/ (repozytorium SSZLABS/strona, gałąź main)
+- **Główny adres: https://sszlabs.com** (także https://www.sszlabs.com), na naszym VPS, z kłódką HTTPS
+- Kopia do oglądania: https://sszlabs.github.io/strona/ (repozytorium SSZLABS/strona, gałąź main)
 - Projekt w Claude Design: https://claude.ai/artifact/S15teja9F3o8JdJ57Mgc5P#play-Main
 
-Te wersje nie zmieniają się same. Po poprawce w `index.html` trzeba zaktualizować także je.
+Te wersje nie zmieniają się same. Po poprawce w `index.html` trzeba zaktualizować wszystkie trzy.
 
-## Jak wrzucić na VPS
-Skopiuj trzy pliki strony do folderu, który serwer WWW (np. nginx) pokazuje w internecie, zwykle `/var/www/...`. Potem podłącz domenę i włącz certyfikat SSL (HTTPS). Baza danych nie jest potrzebna.
+## Jak strona działa na VPS
+- Serwer: `187.7.67.2` (Ubuntu), logowanie tylko kluczem SSH `sszlabs_vps`
+- Pliki strony leżą w `/var/www/ssz-labs`, pokazuje je program nginx
+- Certyfikat HTTPS od Let's Encrypt odnawia się sam
+- Baza danych nie jest potrzebna
+
+## Jak zaktualizować stronę na VPS
+Wejdź do folderu `strona-ssz-labs` i wyślij trzy pliki na serwer:
+
+```
+scp index.html sebastian.jpg referencja-studio.png root@187.7.67.2:/var/www/ssz-labs/
+```
+
+Odśwież https://sszlabs.com i gotowe.
