@@ -10,7 +10,30 @@ Gotowa strona wizytówka w 4 językach (DE, EN, PL, ID). Zwykłe pliki, bez inst
 Te trzy pliki muszą leżeć w jednym folderze.
 
 ## Jak otworzyć
-Kliknij dwa razy `index.html`.
+Kliknij dwa razy `index.html`. Strona otwiera się po niemiecku, język zmienisz przyciskiem u góry.
+
+## Co jest na stronie (od góry)
+- **Start** – hasło, animowany schemat „jak to działa” i tło z siecią neuronową, gwiazdami i spadającymi gwiazdami
+- **Liczniki** – liczby, które same się odliczają (np. 2,5 h mniej pracy dziennie)
+- **Usługi** i **Jarvis** – asystent AI w Telegramie: umawia spotkania, sprawdza faktury i opłaca je po Twoim zatwierdzeniu
+- **Agent AI przy pracy** – terminal, w którym agent „na żywo” pisze, co robi z pocztą
+- **E-commerce** – animowane zamówienie ze sklepu, które obsługuje się samo
+- **Trading** – najpierw ostrzeżenie, potem wykres złota i EUR/USD z wejściem (LONG) i wyjściem
+- **Turniej botów** – 20 botów walczy, co miesiąc słabsze odpadają, po 3 miesiącach zostaje zwycięzca
+- **Globus w kosmosie** – napis SSZ LABS na kręcącym się globusie (Landquart, Polska, Indonezja)
+- Pakiety z cenami, referencje, „Kim jestem”, FAQ i kontakt
+
+Kto ma w systemie włączone „ogranicz animacje”, zobaczy od razu gotowe wyniki, bez ruchu.
+
+## Dane w tradingu i turnieju
+- Wykres i turniej pokazują **prawdziwe notowania** z Yahoo Finance, nic nie jest wymyślone
+- Wykres: 22.12.2025–21.12.2026, przykładowa strategia na średnich 20 i 50 dni
+  - złoto: bot −6,06%, „kup i trzymaj” −18,68%
+  - EUR/USD: bot −2,41%, „kup i trzymaj” −8,58%
+- Turniej: 21.09–21.12.2026, 20 botów (10 strategii na złocie i 10 na EUR/USD), koszt 0,02% za każdą zmianę pozycji
+  - wygrał Bot #01 (EMA 5/20 na złocie): +18,53%, a „kup i trzymaj złoto” −17,09%
+- Przy obu jest ostrzeżenie: wyniki z przeszłości nie gwarantują zysków i to nie jest porada inwestycyjna. **Tego ostrzeżenia nie usuwamy.**
+- Liczby są wpisane na stałe w `index.html`. Same się nie odświeżają – nowe dane trzeba policzyć i wstawić od nowa.
 
 ## Gdzie strona jest w internecie
 - **Główny adres: https://sszlabs.com** (także https://www.sszlabs.com), na naszym VPS, z kłódką HTTPS
@@ -24,6 +47,7 @@ Te wersje nie zmieniają się same. Po poprawce w `index.html` trzeba zaktualizo
 - Pliki strony leżą w `/var/www/ssz-labs`, pokazuje je program nginx
 - Certyfikat HTTPS od Let's Encrypt odnawia się sam
 - Baza danych nie jest potrzebna
+- Serwer stoi w Niemczech (UE) – tak też piszemy na stronie
 
 ## Jak zaktualizować stronę na VPS
 Wejdź do folderu `strona-ssz-labs` i wyślij trzy pliki na serwer:
