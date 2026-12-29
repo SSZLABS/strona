@@ -16,7 +16,7 @@ Kliknij dwa razy `index.html`. Strona otwiera się po niemiecku, język zmienisz
 ## Co jest na stronie (od góry)
 - **Strzałka i pasek na telefonie** – strzałka pod hasłem prowadzi do pakietów; na telefonie na dole stale widać przyciski „Ceny” i „Kontakt”
 - **Start** – hasło, animowany schemat „jak to działa” i tło z siecią neuronową, gwiazdami i spadającymi gwiazdami
-- **Liczniki** – liczby, które same się odliczają (np. 2,5 h mniej pracy dziennie)
+- **Liczniki** – liczby, które same się odliczają (np. 2 h 45 min mniej pracy dziennie)
 - **Usługi** i **Jarvis** – asystent AI w Telegramie: umawia spotkania, sprawdza faktury i opłaca je po Twoim zatwierdzeniu
 - **Agent AI przy pracy** – terminal, w którym agent „na żywo” pisze, co robi z pocztą
 - **E-commerce** – animowane zamówienie ze sklepu, które obsługuje się samo
