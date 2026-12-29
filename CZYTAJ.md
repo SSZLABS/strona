@@ -3,16 +3,18 @@
 Gotowa strona wizytówka w 4 językach (DE, EN, PL, ID). Zwykłe pliki, bez instalowania i bez budowania.
 
 ## Pliki strony
-- `index.html` – cała strona: wygląd, teksty i ceny
+- `index.html` – strona główna: wygląd, teksty i ceny
+- `trading.html` – podstrona: trading i turniej botów (od 29.12.2026 osobno, żeby strona główna była krótsza)
 - `sebastian.jpg` – portret w sekcji „Kim jestem” (tymczasowy, do podmiany)
 - `referencja-studio.png` – zrzut strony Łukasza w referencjach
 
-Te trzy pliki muszą leżeć w jednym folderze.
+Te cztery pliki muszą leżeć w jednym folderze.
 
 ## Jak otworzyć
 Kliknij dwa razy `index.html`. Strona otwiera się po niemiecku, język zmienisz przyciskiem u góry.
 
 ## Co jest na stronie (od góry)
+- **Strzałka i pasek na telefonie** – strzałka pod hasłem prowadzi do pakietów; na telefonie na dole stale widać przyciski „Ceny” i „Kontakt”
 - **Start** – hasło, animowany schemat „jak to działa” i tło z siecią neuronową, gwiazdami i spadającymi gwiazdami
 - **Liczniki** – liczby, które same się odliczają (np. 2,5 h mniej pracy dziennie)
 - **Usługi** i **Jarvis** – asystent AI w Telegramie: umawia spotkania, sprawdza faktury i opłaca je po Twoim zatwierdzeniu
@@ -52,10 +54,10 @@ Te wersje nie zmieniają się same. Po poprawce w `index.html` trzeba zaktualizo
 - Serwer stoi w Niemczech (UE) – tak też piszemy na stronie
 
 ## Jak zaktualizować stronę na VPS
-Wejdź do folderu `strona-ssz-labs` i wyślij trzy pliki na serwer:
+Wejdź do folderu `strona-ssz-labs` i wyślij cztery pliki na serwer:
 
 ```
-scp index.html sebastian.jpg referencja-studio.png root@187.7.67.2:/var/www/ssz-labs/
+scp index.html trading.html sebastian.jpg referencja-studio.png root@187.7.67.2:/var/www/ssz-labs/
 ```
 
 Odśwież https://sszlabs.com i gotowe.
