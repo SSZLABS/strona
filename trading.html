@@ -145,7 +145,69 @@ ssz-term{display:block}
 .mnav a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none}
 .mnav a.mnav-p,.mnav a.mnav-p:hover{background:#8FD3FF;color:#0B0E13}.mnav a.mnav-k,.mnav a.mnav-k:hover{background:#FFB36B;color:#1A1206}.mnav a{font-family:Inter,sans-serif}
 #app footer{padding-bottom:96px!important}
-#app section{padding-bottom:64px!important}
+}
+/* --- telefon: krotsza strona --- */
+@media (max-width:359px){.m-head .logotxt{display:none}}
+@media (max-width:760px){
+#app>div>div{padding:0 16px!important}
+#app section{padding-bottom:40px!important}
+#app section#kontakt{padding:22px!important;gap:16px!important;border-radius:20px!important;margin-bottom:32px!important}
+#app h2{font-size:25px!important;letter-spacing:-.4px!important;line-height:1.15!important}
+#app h2:not([style*="margin: 0;"]){margin-bottom:12px!important}
+#app section>p{font-size:15px!important;margin-bottom:14px!important}
+#app section p{font-size:15px!important;line-height:1.5!important}
+#app h3{font-size:19px!important}
+.m-head{padding:14px 0!important;gap:8px!important;flex-wrap:nowrap!important}
+.m-head .logotxt{font-size:18px!important;white-space:nowrap}
+.m-head .btn{display:none}
+.m-head>div:last-child{flex-wrap:nowrap!important;gap:5px!important}
+.m-head button{min-width:42px!important}
+.m-hero{padding-top:18px!important;gap:22px!important}
+.m-hero>div{flex-basis:100%!important;min-width:0}
+.m-hero>div:first-child{gap:14px!important}
+.m-hero h1{font-size:33px!important;letter-spacing:-1px!important}
+.m-hero .pk-arrow{display:none!important}
+.m-hero .btn,.m-hero .btn+a{padding:13px 16px!important;font-size:15px!important}
+.m-hero .flow{padding:14px!important;gap:8px!important;border-radius:18px!important}
+.m-hero .step{padding:8px 12px!important}
+.wire{left:30px;top:60px;bottom:64px}
+.m-two{grid-template-columns:1fr 1fr!important;gap:10px!important}
+.m-two>*{min-width:0;overflow-wrap:break-word}
+.m-stats{margin-top:0!important}
+.m-stats .stat{padding:14px!important;border-radius:16px}
+.m-stats .stat>div:first-child{font-size:28px!important}
+.m-stats .stat>div:last-child{font-size:13px!important;line-height:1.35!important}
+.m-two>.card{padding:14px!important;font-size:14.5px!important;line-height:1.4!important;gap:6px!important}
+.m-two>.card>div:first-child{font-size:15.5px!important}
+.m-two>.card>div:last-child{font-size:13.5px!important;line-height:1.4!important}
+.m-swipe{display:flex!important;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 10px;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#2E3A4A transparent}
+.m-swipe>*{flex:0 0 82%;scroll-snap-align:start;padding:18px!important;gap:10px!important;box-sizing:border-box}
+.m-save{padding:4px 16px!important;border-radius:18px!important}
+.m-save>div{flex-wrap:nowrap!important;gap:12px!important;padding:10px 0!important}
+.m-save>div>div:first-child{flex:1 1 0!important;min-width:0;font-size:16px!important}
+.m-save>div>div:first-child>div:first-child{font-size:15.5px!important}
+.m-save>div>div:first-child>div:last-child:not(:first-child){font-size:13px!important;line-height:1.35!important}
+.m-save>div>div:last-child{font-size:18px!important;white-space:nowrap}
+.m-row{gap:18px!important}
+.term-body{font-size:12px!important;line-height:1.6!important;padding:12px 14px!important;min-height:200px!important}
+#jarvis>div{padding:20px!important;border-radius:20px!important;gap:16px!important}
+.m-ref{padding:14px!important;gap:14px!important;border-radius:18px!important}
+.feat{font-size:13px!important;line-height:1.35!important;padding:8px 10px!important}
+.shop{padding:12px!important}.shop-s{padding:6px 10px!important;font-size:13.5px!important}.shop-l{gap:5px!important}
+.cosmos{padding:20px!important;gap:8px!important;border-radius:20px!important}
+.cosmos .glob{max-width:250px}.cosmos .glob-name{font-size:30px!important}
+.m-how{gap:18px!important}
+.m-how>div{flex-basis:100%!important}
+.m-how>div:last-child>div{padding-bottom:10px!important;gap:10px!important}
+.m-how>div:last-child>div>div:first-child{font-size:22px!important;min-width:32px!important}
+.m-about{display:block!important;padding:16px!important;border-radius:18px!important}
+.m-about::after{content:'';display:block;clear:both}
+.m-about img{float:left;width:104px!important;height:130px!important;margin:0 14px 6px 0;border-radius:12px!important}
+.m-about>div{display:block!important}
+.m-about>div>div{font-size:18px!important}
+.m-about p{margin-top:8px!important}
+.m-tr{padding:14px 16px!important}
+.shop-s .tm{white-space:nowrap}
 }
 </style>
 </head>
@@ -154,7 +216,7 @@ ssz-term{display:block}
 <div style="font-family: Inter, sans-serif; color: #EDF1F5; background: transparent; min-height: 100vh">
 <div style="max-width: 1180px; margin: 0 auto; padding: 0 24px">
 
-<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0">
+<header class="m-head" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0">
 <div style="display: flex; align-items: center; gap: 10px">
 <div class="logobox" style="width: 36px; height: 36px; border-radius: 10px; background: #8FD3FF; color: #0B0E13; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center">SSZ</div>
 <div class="logotxt" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px">SSZ Labs</div>
